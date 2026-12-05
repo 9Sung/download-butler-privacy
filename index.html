@@ -26,7 +26,7 @@ a { color: #20509b; overflow-wrap: anywhere; }
 <header>
 <p class="product">Download Butler</p>
 <h1>Privacy Policy</h1>
-<p>Last updated <time datetime="2026-11-29">November 29, 2026</time></p>
+<p>Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
 </header>
 <h2>Overview</h2>
 <p>Download Butler is a <strong>local-first Windows desktop file organizer</strong> for user-selected folders. Core file scanning, preview, duplicate verification, moving, ZIP extraction, Undo, and crash recovery run <strong>100% locally on your device</strong> and <strong>never</strong> call any developer-operated backend API, analytics service, crash telemetry service, or advertising network.</p>
@@ -34,7 +34,7 @@ a { color: #20509b; overflow-wrap: anywhere; }
 <p>When you use Download Butler, the application stores operational files locally under <code>%LOCALAPPDATA%\DownloadButler</code> (or the app&#39;s packaged local app data folder):</p>
 <ul>
 <li><code>settings.json</code> — your selected source/destination folder paths, wait-days preference, Watch mode preference, and file organization rules.</li>
-<li><code>ui-preferences.json</code> — selected display language (<code>en-US</code> or <code>th-TH</code>).</li>
+<li><code>ui-preferences.json</code> — selected display language across the 13 supported locales (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>).</li>
 <li><code>history.json</code> and <code>history-upgrade.json</code> — move history records (source path, destination path, file size, timestamp, batch ID, and SHA-256 verification digest) used to support Undo.</li>
 <li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code>, <code>restore-journal.json</code>, <code>Transactions\*.json</code>, and <code>ZipExtractions\*.json</code> — write-ahead transaction and recovery journals (file paths, sizes, timestamps, and SHA-256 digests) used to recover safely from interruptions and verify Undo integrity.</li>
 </ul>
@@ -53,8 +53,8 @@ a { color: #20509b; overflow-wrap: anywhere; }
 <li>No background access to folders you have not explicitly selected.</li>
 </ul>
 <h2>Managing &amp; Clearing Your Local Data</h2>
-<p>Inside Download Butler, you can use <strong>Clear local data</strong> to remove stored history (<code>history.json</code>, <code>history-upgrade.json</code>), settings (<code>settings.json</code>), and language preference (<code>ui-preferences.json</code>).</p>
-<p>For your safety, if an interrupted file transfer or ZIP extraction still requires crash recovery, Download Butler temporarily preserves active recovery journals (<code>Transactions\</code>, <code>ZipExtractions\</code>, <code>pending.json</code>, <code>restore-journal.json</code>, <code>authority-manifest.json</code>, <code>checkpoint.json</code>) until recovery completes so your files remain recoverable.</p>
+<p>Inside Download Butler, you can use <strong>Clear local history</strong> to clear your stored move history (<code>history.json</code>, <code>history-upgrade.json</code>), settings (<code>settings.json</code>), and language preference (<code>ui-preferences.json</code>). Files you have already moved remain in their folders.</p>
+<p>For your safety, if active recovery artifacts exist (such as an interrupted file transfer or incomplete ZIP extraction journal), Download Butler preserves <code>history.json</code> and <code>history-upgrade.json</code> while that recovery hold is active, and user data cleanup never deletes recovery and journal artifacts (<code>Transactions\</code>, <code>ZipExtractions\</code>, <code>pending.json</code>, <code>restore-journal.json</code>, <code>authority-manifest.json</code>, <code>checkpoint.json</code>, and <code>history-activity.v2.*.json</code>).</p>
 <h2>Contact</h2>
 <p>For privacy questions or support regarding Download Butler, contact the developer at: <strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
 </main>
