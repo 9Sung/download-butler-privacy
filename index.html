@@ -15,6 +15,10 @@ h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.0
 h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
 p { margin: .55rem 0 .9rem; }
 time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
 ul, ol { padding-inline-start: 1.4rem; }
 li { margin-bottom: .5rem; }
 code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
@@ -26,25 +30,40 @@ a { color: #20509b; overflow-wrap: anywhere; }
 <header>
 <p class="product">Download Butler</p>
 <h1>Privacy Policy</h1>
-<p>Draft (awaiting publication) — <time datetime="2026-12-05">December 5, 2026</time></p>
+<p>Effective date: <time datetime="2026-12-06">December 6, 2026</time></p>
+<nav class="lang-nav" aria-label="Language">
+<a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+<a href="th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="es-ES/" lang="es" hreflang="es">Español</a>
+<a href="fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
 </header>
 <h2>Overview</h2>
-<p>Download Butler is a <strong>local-first Windows desktop file organizer</strong> for user-selected folders. Core file scanning, preview, duplicate verification, moving, bounded ZIP extraction (enabled in this release), verified Undo, and crash recovery create any needed recovery data locally and run <strong>100% locally on your device</strong>. They <strong>never</strong> call any developer-operated backend API, analytics service, crash telemetry service, or advertising network.</p>
+<p>Download Butler is a local-first Windows desktop file organizer for user-selected folders. Core file scanning, preview, duplicate verification, moving, bounded ZIP extraction (enabled in this release), verified Undo, and crash recovery create any needed recovery data locally and run 100% locally on your device. They never call any developer-operated backend API, analytics service, crash telemetry service, or advertising network.</p>
 <h2>Local Data Stored on Your Device</h2>
-<p>When you use Download Butler, the application stores operational files locally under <code>%LOCALAPPDATA%\DownloadButler</code> (or the app&#39;s packaged local app data folder):</p>
+<p>When you use Download Butler, the application stores operational files locally under <code>%LOCALAPPDATA%\DownloadButler</code> (or the app&#x27;s packaged local app data folder):</p>
 <ul>
 <li><code>settings.json</code> — your selected source/destination folder paths, wait-days preference, Watch mode preference, and file organization rules.</li>
 <li><code>ui-preferences.json</code> — selected display language across the 13 supported locales (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>).</li>
 <li><code>history.json</code> and <code>history-upgrade.json</code> — move history records (source path, destination path, file size, timestamp, batch ID, SHA-256 verification digest, file identity when available, and transaction ID) used to verify and support Undo.</li>
 <li><code>Transactions\*.json</code> and <code>ZipExtractions\*.json</code> — local recovery records (file paths, sizes, timestamps, file identities, and SHA-256 digests) created during file moves and ZIP extraction so interrupted operations can be reviewed for recovery and Undo verification.</li>
 <li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code>, and <code>restore-journal.json</code> — optional crash-recovery and metadata authority files when present.</li>
-<li><code>.data-scope.lock</code> — an empty local lock file used to prevent multiple instances of Download Butler from overwriting settings or history in the same data folder.</li>
+<li><code>.data-scope.lock</code> — an empty local cooperative lock file used to prevent multiple instances of Download Butler from overwriting settings or history in the same data folder.</li>
 </ul>
 <p><strong>No file contents, file names, folder paths, usernames, or machine identifiers are ever uploaded to the developer.</strong></p>
 <h2>Online Paths Outside Local File Organizing</h2>
-<p>Download Butler does <strong>not</strong> operate or contact any developer backend server. Network access may occur only in two clearly separated, platform-mediated or user-initiated paths:</p>
+<p>Download Butler does not operate or contact any developer backend server. Network access may occur only in two clearly separated, platform-mediated or user-initiated paths:</p>
 <ol>
-<li><strong>Microsoft Store Purchase, Entitlement Check, &amp; Restore (<code>StoreContext</code>):</strong> Purchasing <strong>Download Butler Pro (Lifetime Durable Add-on)</strong>, checking active Store entitlements, or restoring prior Microsoft Store purchases is handled solely by <strong>Microsoft Store</strong> through Windows <code>StoreContext</code>. Payment details and Microsoft account licensing records are governed by the Microsoft Privacy Statement; Download Butler receives only Store product pricing and add-on entitlement status from Windows.</li>
+<li><strong>Microsoft Store Purchase, Entitlement Check, &amp; Restore (<code>StoreContext</code>):</strong> Purchasing Download Butler Pro (Lifetime Durable Add-on), checking active Store entitlements, or restoring prior Microsoft Store purchases is handled solely by Microsoft Store through Windows <code>StoreContext</code>. Payment details and Microsoft account licensing records are governed by the Microsoft Privacy Statement; Download Butler receives only Store product pricing and add-on entitlement status from Windows.</li>
 <li><strong>Opening the Privacy Policy URL:</strong> If you click the Privacy Policy link inside the app, Windows opens the configured HTTPS Privacy Policy URL (<code>https://9sung.github.io/download-butler-privacy/</code>) in your default web browser.</li>
 </ol>
 <h2>What We Do Not Collect</h2>
@@ -55,9 +74,10 @@ a { color: #20509b; overflow-wrap: anywhere; }
 <li>No background access to folders you have not explicitly selected.</li>
 </ul>
 <h2>Managing &amp; Clearing Your Local Data</h2>
-<p>Inside Download Butler, you can use <strong>Clear local history</strong> to clear local move history (<code>history.json</code>, <code>history-upgrade.json</code>), saved settings (<code>settings.json</code>), and display language preference (<code>ui-preferences.json</code>). Files you have already moved remain in their folders.</p>
+<p>In Download Butler, open <strong>Local data and privacy</strong>, choose <strong>Clear local history…</strong>, and confirm <strong>Clear local history</strong> to remove saved move history (<code>history.json</code>, <code>history-upgrade.json</code>), saved settings (<code>settings.json</code>), and your display language preference (<code>ui-preferences.json</code>). Files you have already moved stay in their folders.</p>
+<p>If deferred startup initialization is postponed, clearing remains unavailable across both the UI button and <code>DataFolder</code> even if an earlier retry fails to read history, until Retry loads history to Ready. Clearing also pauses while the app still needs to save move history or confirm that a completed move was recorded. Use the retry button shown in the app, either <strong>Retry loading history</strong> or <strong>Retry saving history</strong>. Retry reconciles or saves pending history records only and never moves files again. Once Retry succeeds and any other recovery hold is resolved, you must manually choose <strong>Clear local history…</strong> and confirm <strong>Clear local history</strong>. By contrast, if startup tried loading history directly on its first try and failed without postponing, <strong>Clear local history…</strong> remains available, subject to the safety, recovery, and lock checks below.</p>
 <ul>
-<li><strong>Normal cleanup:</strong> When no recovery hold is active, Download Butler deletes <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code>, and <code>ui-preferences.json</code>, stops active Folder Watch, clears the matching in-memory history and settings state, and keeps existing recovery records (<code>Transactions\</code>, <code>ZipExtractions\</code>, and optional recovery/metadata files) as well as the empty lock file (<code>.data-scope.lock</code>).</li>
+<li><strong>Normal cleanup:</strong> When no recovery hold or pending history work is active, Download Butler deletes <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code>, and <code>ui-preferences.json</code>, stops active Folder Watch, clears the matching in-memory history and settings state, and keeps existing recovery records (<code>Transactions\</code>, <code>ZipExtractions\</code>, and optional recovery/metadata files) as well as the empty lock file (<code>.data-scope.lock</code>).</li>
 <li><strong>Recovery hold:</strong> When active or unreadable recovery records exist (such as an interrupted move or ZIP extraction, or recovery files that cannot be safely verified), Download Butler keeps <code>history.json</code>, <code>history-upgrade.json</code>, and recovery records, while still allowing safe <code>settings.json</code> and <code>ui-preferences.json</code> files to be cleared.</li>
 <li><strong>Safety or lock stop:</strong> If the local data folder cannot be verified as safe or another instance of Download Butler holds the data lock, cleanup stops before deleting any files.</li>
 <li><strong>Partial failure:</strong> If removing an individual file fails (for example, because it is locked or unsafe to delete), Download Butler reports a partial or failed cleanup status and updates in-memory state only for the files actually removed on disk.</li>

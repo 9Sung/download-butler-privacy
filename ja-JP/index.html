@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Butler プライバシーポリシー</title>
+<meta name="description" content="Windows アプリ Download Butler のプライバシーポリシーです。">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>プライバシーポリシー</h1>
+<p>発効日: <time datetime="2026-12-06">2026年12月6日</time></p>
+<nav class="lang-nav" aria-label="言語">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>概要</h2>
+<p>Download Butler は、ユーザーが選択したフォルダーを対象とするローカルファーストの Windows デスクトップ向けファイル整理アプリです。ファイルのスキャン、プレビュー、重複確認、移動、制限付き ZIP 展開（本リリースで有効化）、検証済みの元に戻す操作、およびクラッシュ復旧は、必要な復旧データをローカルに作成し、お使いのデバイス上で 100% ローカルに実行されます。開発者が運営するバックエンド API、解析サービス、クラッシュテレメトリサービス、または広告ネットワークを呼び出すことは一切ありません。</p>
+<h2>デバイスに保存されるローカルデータ</h2>
+<p>Download Butler を使用すると、アプリケーションは <code>%LOCALAPPDATA%\DownloadButler</code>（またはアプリのパッケージ化されたローカルアプリデータフォルダー）配下に動作ファイルをローカル保存します。</p>
+<ul>
+<li><code>settings.json</code> — 選択した移動元・移動先フォルダーのパス、待機日数設定、監視モード設定、およびファイル整理ルール。</li>
+<li><code>ui-preferences.json</code> — 対応する 13 ロケール（<code>de-DE</code>、<code>en-US</code>、<code>es-ES</code>、<code>fr-FR</code>、<code>id-ID</code>、<code>it-IT</code>、<code>ja-JP</code>、<code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>）から選択された表示言語。</li>
+<li><code>history.json</code> および <code>history-upgrade.json</code> — 元に戻す操作の検証と実行に使用する移動履歴レコード（移動元パス、移動先パス、ファイルサイズ、タイムスタンプ、バッチ ID、SHA-256 検証ダイジェスト、利用可能な場合のファイル識別子、トランザクション ID）。</li>
+<li><code>Transactions\*.json</code> および <code>ZipExtractions\*.json</code> — ファイル移動および ZIP 展開中に作成されるローカル復旧レコード（ファイルパス、サイズ、タイムスタンプ、ファイル識別子、SHA-256 ダイジェスト）。中断された操作を復旧および元に戻す検証のために確認できるよう保持されます。</li>
+<li><code>checkpoint.json</code>、<code>history-activity.v2.*.json</code>、<code>authority-manifest.json</code>、<code>pending.json</code>、<code>restore-journal.json</code> — 存在する場合に使用される任意のクラッシュ復旧およびメタデータ管理ファイル。</li>
+<li><code>.data-scope.lock</code> — 複数の Download Butler インスタンスが同じデータフォルダー内の設定や履歴を上書きするのを防ぐための空のローカル協調ロックファイル。</li>
+</ul>
+<p><strong>ファイルの内容、ファイル名、フォルダーパス、ユーザー名、または端末識別子が開発者にアップロードされることは一切ありません。</strong></p>
+<h2>ローカルのファイル整理以外でのオンライン通信経路</h2>
+<p>Download Butler は開発者のバックエンドサーバーを運用・接続しません。ネットワークアクセスは、プラットフォーム仲介またはユーザー操作によって明確に分離された次の 2 つの経路でのみ発生する場合があります。</p>
+<ol>
+<li><strong>Microsoft Store での購入・ライセンス確認・復元（<code>StoreContext</code>）:</strong> Download Butler Pro（買い切り永続アドオン）の購入、有効な Store ライセンスの確認、または以前の Microsoft Store 購入の復元は、すべて Windows の <code>StoreContext</code> を通じて Microsoft Store によって処理されます。お支払い情報および Microsoft アカウントのライセンス記録には Microsoft プライバシーステートメントが適用され、Download Butler は Windows から Store 製品の価格情報とアドオンの利用資格ステータスのみを受け取ります。</li>
+<li><strong>プライバシーポリシー URL を開く操作:</strong> アプリ内のプライバシーポリシーリンクをクリックすると、Windows が設定済みの HTTPS プライバシーポリシー URL（<code>https://9sung.github.io/download-butler-privacy/</code>）を既定の Web ブラウザーで開きます。</li>
+</ol>
+<h2>収集しない情報</h2>
+<ul>
+<li>開発者バックエンド API の呼び出しやバックグラウンドテレメトリは行いません。</li>
+<li>解析ツール、広告 ID、サードパーティのトラッキング SDK は使用しません。</li>
+<li>ファイル、ファイル名、フォルダーパス、閲覧履歴、個人を特定する情報のアップロードは行いません。</li>
+<li>ユーザーが明示的に選択していないフォルダーへのバックグラウンドアクセスは行いません。</li>
+</ul>
+<h2>ローカルデータの管理と消去</h2>
+<p>Download Butler 内で「<strong>ローカルデータとプライバシー</strong>」を開き、「<strong>ローカル履歴をクリア…</strong>」を選択して「<strong>ローカル履歴をクリア</strong>」を確定すると、保存された移動履歴（<code>history.json</code>、<code>history-upgrade.json</code>）、保存された設定（<code>settings.json</code>）、および表示言語設定（<code>ui-preferences.json</code>）を削除できます。すでに移動済みのファイルはフォルダー内にそのまま残ります。</p>
+<p>起動時の遅延初期化が先送りされた場合、以前の再試行で履歴を読み込めなかったとしても、再試行によって履歴が準備完了状態に読み込まれるまで、UI ボタンおよび <code>DataFolder</code> の双方で消去機能は利用できないままとなります。また、アプリが移動履歴を保存する必要がある間や、完了した移動の記録を確定する間も消去は一時停止されます。アプリに表示される「<strong>履歴の読み込みを再試行</strong>」または「<strong>履歴の保存を再試行</strong>」ボタンを使用してください。再試行は保留中の履歴レコードの整合または保存のみを行い、ファイルを再度移動することはありません。再試行が成功し、他の復旧保留も解消された後、手動で「<strong>ローカル履歴をクリア…</strong>」を選択して「<strong>ローカル履歴をクリア</strong>」を確定する必要があります。一方、起動時に先送りせず初回試行で直接履歴の読み込みを試みて失敗した場合は、下記の安全性・復旧・ロック確認を条件として「<strong>ローカル履歴をクリア…</strong>」を引き続き利用できます。</p>
+<ul>
+<li><strong>通常の消去:</strong> 復旧保留や保留中の履歴処理がない場合、Download Butler は <code>history.json</code>、<code>history-upgrade.json</code>、<code>settings.json</code>、<code>ui-preferences.json</code> を削除し、動作中のフォルダー監視を停止し、メモリ上の対応する履歴・設定状態をクリアした上で、既存の復旧レコード（<code>Transactions\</code>、<code>ZipExtractions\</code> および任意の復旧・メタデータファイル）と空のロックファイル（<code>.data-scope.lock</code>）を保持します。</li>
+<li><strong>復旧保留:</strong> 有効または読み取り不能な復旧レコード（中断された移動や ZIP 展開、安全に検証できない復旧ファイルなど）が存在する場合、Download Butler は <code>history.json</code>、<code>history-upgrade.json</code> および復旧レコードを保持しつつ、安全な <code>settings.json</code> と <code>ui-preferences.json</code> の消去のみを許可します。</li>
+<li><strong>安全性またはロックによる停止:</strong> ローカルデータフォルダーの安全性が確認できない場合、または別の Download Butler インスタンスがデータロックを保持している場合、ファイルを一切削除する前に消去処理を停止します。</li>
+<li><strong>一部失敗:</strong> 個別のファイル削除に失敗した場合（ロックされている、または削除が安全でない場合など）、Download Butler は一部完了または失敗のステータスを報告し、ディスクから実際に削除されたファイルについてのみメモリ上の状態を更新します。</li>
+</ul>
+<h2>お問い合わせ</h2>
+<p>Download Butler のプライバシーに関するご質問やサポートについては、開発者（<strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong>）までご連絡ください。</p>
+</main>
+</body>
+</html>

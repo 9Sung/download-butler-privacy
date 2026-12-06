@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นโยบายความเป็นส่วนตัวของ Download Butler</title>
+<meta name="description" content="นโยบายความเป็นส่วนตัวสำหรับแอป Download Butler บน Windows">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>นโยบายความเป็นส่วนตัว</h1>
+<p>วันที่มีผลบังคับใช้: <time datetime="2026-12-06">6 ธันวาคม 2026</time></p>
+<nav class="lang-nav" aria-label="ภาษา">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="./" lang="th" hreflang="th" aria-current="page">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>ภาพรวม</h2>
+<p>Download Butler เป็นโปรแกรมจัดระเบียบไฟล์บนเดสก์ท็อป Windows ที่ทำงานในเครื่องเป็นหลัก (local-first) สำหรับโฟลเดอร์ที่ผู้ใช้เลือกเอง การสแกนไฟล์ การแสดงตัวอย่าง การตรวจไฟล์ซ้ำ การย้ายไฟล์ การแตกไฟล์ ZIP แบบจำกัดขอบเขต (เปิดใช้ในรุ่นนี้) การย้อนกลับที่ผ่านการตรวจสอบ และการกู้คืนหลังขัดข้อง จะสร้างข้อมูลกู้คืนที่จำเป็นไว้ในเครื่องและทำงานในเครื่องของคุณ 100% โดยไม่เรียก API ฝั่งผู้พัฒนา บริการวิเคราะห์ข้อมูล บริการรายงานข้อขัดข้อง หรือเครือข่ายโฆษณาใดๆ ทั้งสิ้น</p>
+<h2>ข้อมูลภายในเครื่องที่จัดเก็บบนอุปกรณ์ของคุณ</h2>
+<p>เมื่อคุณใช้งาน Download Butler แอปจะจัดเก็บไฟล์การทำงานไว้ในเครื่องภายใต้ <code>%LOCALAPPDATA%\DownloadButler</code> (หรือโฟลเดอร์ข้อมูลแอปในเครื่องของแพ็กเกจแอป):</p>
+<ul>
+<li><code>settings.json</code> — เส้นทางโฟลเดอร์ต้นทาง/ปลายทางที่คุณเลือก การตั้งค่าจำนวนวันรอ โหมดเฝ้าดูโฟลเดอร์ และกฎการจัดระเบียบไฟล์</li>
+<li><code>ui-preferences.json</code> — ภาษาที่เลือกแสดงผลจากทั้งหมด 13 ภาษาที่รองรับ (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>)</li>
+<li><code>history.json</code> และ <code>history-upgrade.json</code> — บันทึกประวัติการย้ายไฟล์ (เส้นทางต้นทาง เส้นทางปลายทาง ขนาดไฟล์ เวลาที่ดำเนินการ รหัสชุด ผลแฮชยืนยัน SHA-256 ข้อมูลระบุตัวตนไฟล์เมื่อมี และรหัสธุรกรรม) เพื่อใช้ตรวจสอบและรองรับการย้อนกลับ</li>
+<li><code>Transactions\*.json</code> และ <code>ZipExtractions\*.json</code> — บันทึกการกู้คืนในเครื่อง (เส้นทางไฟล์ ขนาด เวลา ข้อมูลระบุตัวตนไฟล์ และผลแฮช SHA-256) ที่สร้างขึ้นระหว่างการย้ายไฟล์และการแตกไฟล์ ZIP เพื่อให้สามารถตรวจสอบการทำงานที่ถูกขัดจังหวะสำหรับการกู้คืนและยืนยันการย้อนกลับ</li>
+<li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code> และ <code>restore-journal.json</code> — ไฟล์ช่วยกู้คืนหลังขัดข้องและไฟล์กำกับข้อมูลเสริมเมื่อมีอยู่ในระบบ</li>
+<li><code>.data-scope.lock</code> — ไฟล์ล็อกความร่วมมือแบบว่างในเครื่อง ใช้ป้องกันไม่ให้ Download Butler หลายหน้าต่างเขียนทับการตั้งค่าหรือประวัติในโฟลเดอร์ข้อมูลเดียวกัน</li>
+</ul>
+<p><strong>ไม่มีการอัปโหลดเนื้อหาไฟล์ ชื่อไฟล์ เส้นทางโฟลเดอร์ ชื่อผู้ใช้ หรือรหัสประจำเครื่องไปยังผู้พัฒนาโดยเด็ดขาด</strong></p>
+<h2>ช่องทางออนไลน์ภายนอกการจัดระเบียบไฟล์ในเครื่อง</h2>
+<p>Download Butler ไม่ได้ให้บริการหรือติดต่อเซิร์ฟเวอร์แบ็กเอนด์ของผู้พัฒนา การเชื่อมต่อเครือข่ายจะเกิดขึ้นได้เฉพาะ 2 ช่องทางที่แยกชัดเจนผ่านแพลตฟอร์มหรือเมื่อผู้ใช้เป็นผู้สั่งงานเองเท่านั้น:</p>
+<ol>
+<li><strong>การซื้อ การตรวจสิทธิ์ และการกู้คืนสิทธิ์ผ่าน Microsoft Store (<code>StoreContext</code>):</strong> การซื้อ Download Butler Pro (ส่วนเสริมถาวรตลอดชีพ) การตรวจสอบสิทธิ์ Store ที่ใช้งานอยู่ หรือการกู้คืนการซื้อเดิมจาก Microsoft Store ดำเนินการโดย Microsoft Store ผ่าน <code>StoreContext</code> ของ Windows ทั้งหมด ข้อมูลการชำระเงินและประวัติสิทธิ์บัญชี Microsoft อยู่ภายใต้นโยบายความเป็นส่วนตัวของ Microsoft โดย Download Butler จะได้รับเพียงข้อมูลราคาสินค้าและสถานะสิทธิ์ส่วนเสริมจาก Windows เท่านั้น</li>
+<li><strong>การเปิดลิงก์นโยบายความเป็นส่วนตัว:</strong> หากคุณคลิกลิงก์นโยบายความเป็นส่วนตัวภายในแอป Windows จะเปิดลิงก์ HTTPS ที่กำหนดไว้ (<code>https://9sung.github.io/download-butler-privacy/</code>) ในเว็บเบราว์เซอร์เริ่มต้นของคุณ</li>
+</ol>
+<h2>สิ่งที่เราไม่เก็บรวบรวม</h2>
+<ul>
+<li>ไม่มีการเรียก API ไปยังเซิร์ฟเวอร์ผู้พัฒนาหรือส่งข้อมูลติดตามการทำงานเบื้องหลัง</li>
+<li>ไม่มีระบบวิเคราะห์พฤติกรรม รหัสโฆษณา หรือ SDK ติดตามของบุคคลที่สาม</li>
+<li>ไม่มีการอัปโหลดไฟล์ ชื่อไฟล์ เส้นทางโฟลเดอร์ ประวัติการเข้าชม หรือข้อมูลระบุตัวตนของคุณ</li>
+<li>ไม่มีการเข้าถึงโฟลเดอร์ที่คุณไม่ได้เลือกไว้อย่างชัดเจนในเบื้องหลัง</li>
+</ul>
+<h2>การจัดการและการล้างข้อมูลในเครื่องของคุณ</h2>
+<p>ภายใน Download Butler คุณสามารถเปิดส่วน <strong>ข้อมูลในเครื่องและความเป็นส่วนตัว</strong> เลือก <strong>ล้างประวัติในเครื่อง…</strong> แล้วกดยืนยัน <strong>ยืนยันล้างประวัติ</strong> เพื่อลบประวัติการย้ายไฟล์ที่บันทึกไว้ (<code>history.json</code>, <code>history-upgrade.json</code>) การตั้งค่าที่บันทึกไว้ (<code>settings.json</code>) และค่าภาษาที่เลือกแสดงผล (<code>ui-preferences.json</code>) ส่วนไฟล์ที่คุณย้ายไปแล้วจะยังคงอยู่ในโฟลเดอร์เดิมอย่างปลอดภัย</p>
+<p>หากแอปเลื่อนการโหลดประวัติการย้ายไฟล์เมื่อเริ่มต้นระบบออกไป การล้างข้อมูลจะยังใช้งานไม่ได้ทั้งผ่านปุ่มบนหน้าจอและผ่าน <code>DataFolder</code> แม้ว่าการลองใหม่ก่อนหน้านั้นจะอ่านประวัติไม่สำเร็จก็ตาม จนกว่าการลองใหม่จะโหลดประวัติจนพร้อมใช้งาน นอกจากนี้การล้างข้อมูลจะหยุดชั่วคราวระหว่างที่แอปยังต้องบันทึกประวัติการย้ายไฟล์หรือยืนยันว่าได้บันทึกการย้ายที่เสร็จสิ้นแล้ว ให้ใช้ปุ่มลองใหม่ที่แสดงในแอป ได้แก่ <strong>ลองโหลดประวัติอีกครั้ง</strong> หรือ <strong>ลองบันทึกประวัติอีกครั้ง</strong> การกดลองใหม่จะปรับประสานหรือบันทึกเฉพาะรายการประวัติที่ค้างอยู่เท่านั้นและจะไม่ย้ายไฟล์ซ้ำอีก เมื่อการลองใหม่สำเร็จและไม่มีการระงับเพื่อรอการกู้คืนอื่นค้างอยู่ ผู้ใช้ต้องกด <strong>ล้างประวัติในเครื่อง…</strong> และยืนยัน <strong>ยืนยันล้างประวัติ</strong> ด้วยตนเอง ในทางกลับกัน หากตอนเริ่มต้นระบบแอปลองโหลดประวัติโดยตรงตั้งแต่ครั้งแรกแล้วล้มเหลวโดยไม่ได้เลื่อนออกไป ปุ่ม <strong>ล้างประวัติในเครื่อง…</strong> จะยังคงใช้งานได้ภายใต้การตรวจสอบความปลอดภัย การกู้คืน และการล็อกด้านล่าง</p>
+<ul>
+<li><strong>การล้างข้อมูลตามปกติ:</strong> เมื่อไม่มีการระงับเพื่อรอการกู้คืนหรือรายการประวัติค้างบันทึก Download Butler จะลบ <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code> และ <code>ui-preferences.json</code> หยุดโหมดเฝ้าดูโฟลเดอร์ที่ทำงานอยู่ ล้างสถานะประวัติและการตั้งค่าในหน่วยความจำให้ตรงกัน และคงบันทึกการกู้คืนที่มีอยู่ (<code>Transactions\</code>, <code>ZipExtractions\</code> และไฟล์กู้คืน/กำกับข้อมูลเสริม) รวมถึงไฟล์ล็อกว่าง (<code>.data-scope.lock</code>) ไว้</li>
+<li><strong>การระงับเพื่อรอการกู้คืน:</strong> เมื่อมีบันทึกการกู้คืนที่ยังค้างอยู่หรือไม่สามารถอ่านได้ (เช่น การย้ายไฟล์หรือการแตกไฟล์ ZIP ที่ถูกขัดจังหวะ หรือไฟล์กู้คืนที่ไม่สามารถตรวจสอบความปลอดภัยได้) Download Butler จะเก็บรักษา <code>history.json</code>, <code>history-upgrade.json</code> และบันทึกการกู้คืนไว้ โดยยังคงอนุญาตให้ล้างเฉพาะไฟล์ <code>settings.json</code> และ <code>ui-preferences.json</code> ที่ปลอดภัยได้</li>
+<li><strong>การหยุดเพื่อความปลอดภัยหรือการล็อก:</strong> หากไม่สามารถยืนยันความปลอดภัยของโฟลเดอร์ข้อมูลในเครื่องได้ หรือมี Download Butler อีกหน้าต่างหนึ่งถือล็อกข้อมูลอยู่ การล้างข้อมูลจะหยุดลงก่อนลบไฟล์ใดๆ</li>
+<li><strong>ความล้มเหลวบางส่วน:</strong> หากการลบไฟล์รายไฟล์ไม่สำเร็จ (เช่น ไฟล์ถูกล็อกอยู่หรือไม่ปลอดภัยที่จะลบ) Download Butler จะรายงานสถานะการล้างข้อมูลว่าสำเร็จบางส่วนหรือล้มเหลว และอัปเดตสถานะในหน่วยความจำเฉพาะไฟล์ที่ถูกลบออกจากดิสก์จริงเท่านั้น</li>
+</ul>
+<h2>ติดต่อเรา</h2>
+<p>หากมีคำถามเกี่ยวกับความเป็นส่วนตัวหรือต้องการความช่วยเหลือเกี่ยวกับ Download Butler โปรดติดต่อผู้พัฒนาที่: <strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Butler 隱私權政策</title>
+<meta name="description" content="Download Butler Windows 應用程式的隱私權政策。">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>隱私權政策</h1>
+<p>生效日期：<time datetime="2026-12-06">2026年12月6日</time></p>
+<nav class="lang-nav" aria-label="語言">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="./" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>概覽</h2>
+<p>Download Butler 是一款針對使用者所選資料夾的本機優先 Windows 桌面檔案整理工具。核心的檔案掃描、預覽、重複檔案驗證、移動、受限 ZIP 解壓縮（此版本已啟用）、已驗證復原以及當機復原，都會在本機建立所需的復原資料，並 100% 在您的裝置上本機執行。應用程式絕不會呼叫任何由開發者營運的後端 API、分析服務、當機遙測服務或廣告網路。</p>
+<h2>儲存在您裝置上的本機資料</h2>
+<p>使用 Download Butler 時，應用程式會將運作檔案本機儲存在 <code>%LOCALAPPDATA%\DownloadButler</code>（或應用程式封裝後的本機應用程式資料資料夾）中：</p>
+<ul>
+<li><code>settings.json</code> — 您選擇的來源與目標資料夾路徑、等待天數偏好、監看模式偏好以及檔案整理規則。</li>
+<li><code>ui-preferences.json</code> — 從 13 種支援的地區設定（<code>de-DE</code>、<code>en-US</code>、<code>es-ES</code>、<code>fr-FR</code>、<code>id-ID</code>、<code>it-IT</code>、<code>ja-JP</code>、<code>ko-KR</code>、<code>pt-BR</code>、<code>th-TH</code>、<code>vi-VN</code>、<code>zh-Hans</code>、<code>zh-Hant</code>）中選擇的顯示語言。</li>
+<li><code>history.json</code> 與 <code>history-upgrade.json</code> — 移動歷史紀錄（來源路徑、目標路徑、檔案大小、時間戳記、批次 ID、SHA-256 驗證摘要、可用時的檔案識別碼以及交易 ID），用於驗證並支援復原操作。</li>
+<li><code>Transactions\*.json</code> 與 <code>ZipExtractions\*.json</code> — 在檔案移動與 ZIP 解壓縮期間建立的本機復原紀錄（檔案路徑、大小、時間戳記、檔案識別碼與 SHA-256 摘要），以便在操作中斷時進行復原檢視與復原驗證。</li>
+<li><code>checkpoint.json</code>、<code>history-activity.v2.*.json</code>、<code>authority-manifest.json</code>、<code>pending.json</code> 與 <code>restore-journal.json</code> — 存在時用於當機復原與中繼資料權威管理的選用檔案。</li>
+<li><code>.data-scope.lock</code> — 一個空的本機協同鎖定檔案，用於防止多個 Download Butler 執行個體覆寫同一資料資料夾中的設定或歷史紀錄。</li>
+</ul>
+<p><strong>任何檔案內容、檔案名稱、資料夾路徑、使用者名稱或裝置識別碼絕不會上傳給開發者。</strong></p>
+<h2>本機檔案整理以外的線上路徑</h2>
+<p>Download Butler 不營運也不聯繫任何開發者後端伺服器。網路存取僅可能透過以下兩條由平台仲介或使用者主動觸發的明確路徑發生：</p>
+<ol>
+<li><strong>Microsoft Store 購買、權益檢查與還原（<code>StoreContext</code>）:</strong> 購買 Download Butler Pro（永久性附加元件）、檢查有效的 Store 權益或還原先前的 Microsoft Store 購買項目，均完全由 Microsoft Store 透過 Windows <code>StoreContext</code> 處理。付款詳細資料與 Microsoft 帳戶授權紀錄受《Microsoft 隱私權聲明》規範；Download Butler 僅從 Windows 接收 Store 產品價格與附加元件權益狀態。</li>
+<li><strong>開啟隱私權政策 URL:</strong> 如果您在應用程式內點擊隱私權政策連結，Windows 會在您的預設網頁瀏覽器中開啟已設定的 HTTPS 隱私權政策 URL（<code>https://9sung.github.io/download-butler-privacy/</code>）。</li>
+</ol>
+<h2>我們不會收集的資料</h2>
+<ul>
+<li>不呼叫開發者後端 API 或進行背景遙測。</li>
+<li>不使用分析工具、廣告識別碼或第三方追蹤 SDK。</li>
+<li>不上傳您的檔案、檔案名稱、資料夾路徑、瀏覽紀錄或個人身分資訊。</li>
+<li>不在背景存取您未明確選擇的資料夾。</li>
+</ul>
+<h2>管理與清除您的本機資料</h2>
+<p>在 Download Butler 中，開啟「<strong>本機資料與隱私權</strong>」，選擇「<strong>清除本機歷史記錄…</strong>」，並確認「<strong>清除本機歷史記錄</strong>」，即可移除已儲存的移動歷史紀錄（<code>history.json</code>、<code>history-upgrade.json</code>）、已儲存的設定（<code>settings.json</code>）以及顯示語言偏好（<code>ui-preferences.json</code>）。您已經移動的檔案仍會保留在各自資料夾中。</p>
+<p>如果啟動時的延遲初始化被推遲，即使先前的重試未能讀取歷史紀錄，在重試將歷史紀錄載入至就緒狀態前，介面按鈕與 <code>DataFolder</code> 兩端的清除功能仍會維持無法使用。當應用程式仍須儲存移動歷史紀錄或確認已完成移動已被記錄時，清除作業也會暫停。請使用應用程式中顯示的重試按鈕，即「<strong>重新嘗試載入歷史紀錄</strong>」或「<strong>重新嘗試儲存歷史紀錄</strong>」。重試僅會核對或儲存待處理的歷史紀錄，絕不會再次移動檔案。重試成功且任何其他復原保留都已解除後，您必須手動選擇「<strong>清除本機歷史記錄…</strong>」並確認「<strong>清除本機歷史記錄</strong>」。相反地，若啟動時未推遲而是在首次嘗試時直接載入歷史紀錄並失敗，則「<strong>清除本機歷史記錄…</strong>」仍可使用，但仍須受下列安全、復原與鎖定檢查限制。</p>
+<ul>
+<li><strong>一般清除:</strong> 當沒有進行中的復原保留或待處理歷史作業時，Download Butler 會刪除 <code>history.json</code>、<code>history-upgrade.json</code>、<code>settings.json</code> 與 <code>ui-preferences.json</code>，停止運作中的資料夾監看，清除記憶體中對應的歷史與設定狀態，並保留現有的復原紀錄（<code>Transactions\</code>、<code>ZipExtractions\</code> 及選用的復原/中繼資料檔案）與空鎖定檔案（<code>.data-scope.lock</code>）。</li>
+<li><strong>復原保留:</strong> 當存在進行中或無法讀取的復原紀錄（例如中斷的移動或 ZIP 解壓縮，或無法安全驗證的復原檔案）時，Download Butler 會保留 <code>history.json</code>、<code>history-upgrade.json</code> 與復原紀錄，同時仍允許清除安全的 <code>settings.json</code> 與 <code>ui-preferences.json</code> 檔案。</li>
+<li><strong>安全或鎖定停止:</strong> 如果無法驗證本機資料資料夾為安全狀態，或另一個 Download Butler 執行個體持有資料鎖定，清除作業會在刪除任何檔案前停止。</li>
+<li><strong>部分失敗:</strong> 如果移除個別檔案失敗（例如檔案遭到鎖定或不安全而無法刪除），Download Butler 會回報部分成功或失敗的清除狀態，並僅針對磁碟上實際移除的檔案更新記憶體狀態。</li>
+</ul>
+<h2>聯絡方式</h2>
+<p>如對 Download Butler 的隱私權有任何疑問或需要支援，請聯絡開發者：<strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>

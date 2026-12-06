@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutzrichtlinie für Download Butler</title>
+<meta name="description" content="Datenschutzrichtlinie für die Windows-App Download Butler.">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>Datenschutzrichtlinie</h1>
+<p>Gültig ab: <time datetime="2026-12-06">6. Dezember 2026</time></p>
+<nav class="lang-nav" aria-label="Sprache">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="./" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>Überblick</h2>
+<p>Download Butler ist ein lokal arbeitender Windows-Desktop-Dateiorganisator für vom Benutzer ausgewählte Ordner. Das Scannen von Dateien, die Vorschau, die Duplikatprüfung, das Verschieben, das begrenzte Entpacken von ZIP-Archiven (in dieser Version aktiviert), das verifizierte Rückgängigmachen sowie die Absturzwiederherstellung legen alle benötigten Wiederherstellungsdaten lokal an und laufen zu 100 % lokal auf Ihrem Gerät. Es werden niemals Entwickler-Backend-APIs, Analysedienste, Absturztelemetrie oder Werbenetzwerke kontaktiert.</p>
+<h2>Lokal auf Ihrem Gerät gespeicherte Daten</h2>
+<p>Wenn Sie Download Butler verwenden, speichert die Anwendung Betriebsdateien lokal unter <code>%LOCALAPPDATA%\DownloadButler</code> (oder im paketierten lokalen App-Datenordner):</p>
+<ul>
+<li><code>settings.json</code> — Ihre ausgewählten Quell- und Zielordnerpfade, die Einstellung für Wartetage, die Watch-Modus-Einstellung und Regeln zur Dateiorganisation.</li>
+<li><code>ui-preferences.json</code> — die gewählte Anzeigesprache aus den 13 unterstützten Gebietsschemas (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>).</li>
+<li><code>history.json</code> und <code>history-upgrade.json</code> — Verlaufseinträge zu Verschiebungen (Quellpfad, Zielpfad, Dateigröße, Zeitstempel, Batch-ID, SHA-256-Prüfsumme, Dateiidentität sofern verfügbar und Transaktions-ID) zur Verifizierung und Unterstützung der Rückgängig-Funktion.</li>
+<li><code>Transactions\*.json</code> und <code>ZipExtractions\*.json</code> — lokale Wiederherstellungsdatensätze (Dateipfade, Größen, Zeitstempel, Dateiidentitäten und SHA-256-Prüfsummen), die beim Verschieben von Dateien und Entpacken von ZIP-Archiven erstellt werden, damit unterbrochene Vorgänge zur Wiederherstellung und Rückgängig-Prüfung überprüft werden können.</li>
+<li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code> und <code>restore-journal.json</code> — optionale Dateien zur Absturzwiederherstellung und Metadatenverwaltung, sofern vorhanden.</li>
+<li><code>.data-scope.lock</code> — eine leere lokale kooperative Sperrdatei, die verhindert, dass mehrere Instanzen von Download Butler Einstellungen oder den Verlauf im selben Datenordner überschreiben.</li>
+</ul>
+<p><strong>Es werden niemals Dateiinhalte, Dateinamen, Ordnerpfade, Benutzernamen oder Gerätekennungen an den Entwickler hochgeladen.</strong></p>
+<h2>Online-Verbindungen außerhalb der lokalen Dateiorganisation</h2>
+<p>Download Butler betreibt oder kontaktiert keinen Entwickler-Backend-Server. Netzwerkzugriffe erfolgen ausschließlich über zwei klar getrennte, plattformvermittelte oder vom Benutzer ausgelöste Wege:</p>
+<ol>
+<li><strong>Kauf, Berechtigungsprüfung und Wiederherstellung im Microsoft Store (<code>StoreContext</code>):</strong> Der Kauf von Download Butler Pro (dauerhaftes Lifetime-Add-on), die Prüfung aktiver Store-Berechtigungen oder die Wiederherstellung früherer Microsoft Store-Käufe erfolgt ausschließlich über den Microsoft Store mithilfe von Windows <code>StoreContext</code>. Zahlungsdaten und Microsoft-Konto-Lizenzdatensätze unterliegen den Datenschutzbestimmungen von Microsoft; Download Butler erhält von Windows lediglich Store-Produktpreise und den Status der Add-on-Berechtigung.</li>
+<li><strong>Öffnen der URL der Datenschutzrichtlinie:</strong> Wenn Sie in der App auf den Link zur Datenschutzrichtlinie klicken, öffnet Windows die konfigurierte HTTPS-URL (<code>https://9sung.github.io/download-butler-privacy/</code>) in Ihrem Standardbrowser.</li>
+</ol>
+<h2>Was wir nicht erfassen</h2>
+<ul>
+<li>Keine Aufrufe von Entwickler-Backend-APIs und keine Hintergrundtelemetrie.</li>
+<li>Keine Analysefunktionen, Werbe-IDs oder Tracking-SDKs von Drittanbietern.</li>
+<li>Kein Hochladen Ihrer Dateien, Dateinamen, Ordnerpfade, Ihres Browserverlaufs oder Ihrer persönlichen Identität.</li>
+<li>Kein Hintergrundzugriff auf Ordner, die Sie nicht ausdrücklich ausgewählt haben.</li>
+</ul>
+<h2>Verwalten und Löschen Ihrer lokalen Daten</h2>
+<p>Öffnen Sie in Download Butler <strong>Lokale Daten und Datenschutz</strong>, wählen Sie <strong>Lokalen Verlauf löschen…</strong> und bestätigen Sie <strong>Lokalen Verlauf löschen</strong>, um den gespeicherten Verschiebungsverlauf (<code>history.json</code>, <code>history-upgrade.json</code>), die gespeicherten Einstellungen (<code>settings.json</code>) und Ihre Sprachauswahl (<code>ui-preferences.json</code>) zu entfernen. Bereits verschobene Dateien bleiben in ihren Ordnern erhalten.</p>
+<p>Wenn die verzögerte Startinitialisierung aufgeschoben wird, bleibt das Löschen sowohl über die Schaltfläche in der Benutzeroberfläche als auch über <code>DataFolder</code> gesperrt – selbst wenn ein früherer Wiederholungsversuch den Verlauf nicht lesen konnte –, bis der Verlauf durch einen erneuten Versuch vollständig geladen wurde. Das Löschen pausiert außerdem, solange die App noch den Verschiebungsverlauf speichern oder bestätigen muss, dass eine abgeschlossene Verschiebung protokolliert wurde. Verwenden Sie die in der App angezeigte Schaltfläche, entweder <strong>Verlauf erneut laden</strong> oder <strong>Verlauf erneut speichern</strong>. Ein erneuter Versuch gleicht ausschließlich ausstehende Verlaufsdatensätze ab oder speichert sie und verschiebt niemals erneut Dateien. Sobald der erneute Versuch erfolgreich war und keine weitere Wiederherstellungssperre besteht, müssen Sie manuell <strong>Lokalen Verlauf löschen…</strong> wählen und <strong>Lokalen Verlauf löschen</strong> bestätigen. Hat der Startvorgang hingegen beim ersten Versuch direkt versucht, den Verlauf zu laden, und ist ohne Aufschub fehlgeschlagen, bleibt <strong>Lokalen Verlauf löschen…</strong> vorbehaltlich der folgenden Sicherheits-, Wiederherstellungs- und Sperrprüfungen verfügbar.</p>
+<ul>
+<li><strong>Normale Bereinigung:</strong> Wenn keine Wiederherstellungssperre und keine ausstehende Verlaufsaufgabe aktiv sind, löscht Download Butler <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code> und <code>ui-preferences.json</code>, beendet eine aktive Ordnerüberwachung, leert den entsprechenden Verlauf und die Einstellungen im Arbeitsspeicher und behält vorhandene Wiederherstellungsdatensätze (<code>Transactions\</code>, <code>ZipExtractions\</code> sowie optionale Wiederherstellungs-/Metadatendateien) ebenso wie die leere Sperrdatei (<code>.data-scope.lock</code>).</li>
+<li><strong>Wiederherstellungssperre:</strong> Wenn aktive oder nicht lesbare Wiederherstellungsdatensätze vorliegen (etwa eine unterbrochene Verschiebung oder ZIP-Extraktion oder nicht sicher verifizierbare Wiederherstellungsdateien), bewahrt Download Butler <code>history.json</code>, <code>history-upgrade.json</code> und die Wiederherstellungsdatensätze auf, erlaubt aber weiterhin das Löschen sicherer <code>settings.json</code>- und <code>ui-preferences.json</code>-Dateien.</li>
+<li><strong>Sicherheits- oder Sperrstopp:</strong> Kann der lokale Datenordner nicht als sicher verifiziert werden oder hält eine andere Instanz von Download Butler die Datensperre, bricht die Bereinigung ab, bevor Dateien gelöscht werden.</li>
+<li><strong>Teilfehler:</strong> Schlägt das Entfernen einer einzelnen Datei fehl (z. B. weil sie gesperrt oder unsicher zu löschen ist), meldet Download Butler einen teilweisen oder fehlgeschlagenen Bereinigungsstatus und aktualisiert den Arbeitsspeicherstatus nur für tatsächlich auf dem Datenträger entfernte Dateien.</li>
+</ul>
+<h2>Kontakt</h2>
+<p>Bei Fragen zum Datenschutz oder zum Support für Download Butler wenden Sie sich an den Entwickler unter: <strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>
