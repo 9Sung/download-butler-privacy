@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách bảo mật của Download Butler</title>
+<meta name="description" content="Chính sách bảo mật cho ứng dụng Windows Download Butler.">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>Chính sách bảo mật</h1>
+<p>Ngày có hiệu lực: <time datetime="2026-12-06">6 tháng 12, 2026</time></p>
+<nav class="lang-nav" aria-label="Ngôn ngữ">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="./" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+</nav>
+</header>
+<h2>Tổng quan</h2>
+<p>Download Butler là công cụ sắp xếp tệp trên máy tính Windows ưu tiên xử lý cục bộ (local-first) cho các thư mục do người dùng chọn. Các tính năng cốt lõi gồm quét tệp, xem trước, kiểm tra trùng lặp, di chuyển, giải nén ZIP có giới hạn (được bật trong bản phát hành này), hoàn tác đã xác minh và khôi phục sau sự cố đều tạo dữ liệu khôi phục cần thiết ngay trên máy và chạy 100% cục bộ trên thiết bị của bạn. Ứng dụng không bao giờ gọi bất kỳ API máy chủ nào do nhà phát triển vận hành, dịch vụ phân tích, dịch vụ đo từ xa sự cố hay mạng quảng cáo nào.</p>
+<h2>Dữ liệu cục bộ lưu trữ trên thiết bị của bạn</h2>
+<p>Khi bạn sử dụng Download Butler, ứng dụng lưu trữ các tệp vận hành cục bộ trong <code>%LOCALAPPDATA%\DownloadButler</code> (hoặc thư mục dữ liệu ứng dụng cục bộ được đóng gói của ứng dụng):</p>
+<ul>
+<li><code>settings.json</code> — đường dẫn thư mục nguồn/đích bạn đã chọn, tùy chọn số ngày chờ, tùy chọn chế độ theo dõi và các quy tắc sắp xếp tệp.</li>
+<li><code>ui-preferences.json</code> — ngôn ngữ hiển thị đã chọn trong số 13 ngôn ngữ được hỗ trợ (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>).</li>
+<li><code>history.json</code> và <code>history-upgrade.json</code> — bản ghi lịch sử di chuyển (đường dẫn nguồn, đường dẫn đích, kích thước tệp, dấu thời gian, ID lô, mã băm xác minh SHA-256, định danh tệp khi có sẵn và ID giao dịch) dùng để xác minh và hỗ trợ Hoàn tác.</li>
+<li><code>Transactions\*.json</code> và <code>ZipExtractions\*.json</code> — bản ghi khôi phục cục bộ (đường dẫn tệp, kích thước, dấu thời gian, định danh tệp và mã băm SHA-256) được tạo trong quá trình di chuyển tệp và giải nén ZIP để các thao tác bị gián đoạn có thể được xem xét nhằm khôi phục và xác minh Hoàn tác.</li>
+<li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code> và <code>restore-journal.json</code> — các tệp khôi phục sự cố và quản lý thẩm quyền siêu dữ liệu tùy chọn khi có mặt.</li>
+<li><code>.data-scope.lock</code> — một tệp khóa cộng tác cục bộ trống dùng để ngăn nhiều phiên bản Download Butler ghi đè cài đặt hoặc lịch sử trong cùng một thư mục dữ liệu.</li>
+</ul>
+<p><strong>Không có nội dung tệp, tên tệp, đường dẫn thư mục, tên người dùng hay mã định danh thiết bị nào được tải lên cho nhà phát triển.</strong></p>
+<h2>Các kết nối trực tuyến ngoài phạm vi sắp xếp tệp cục bộ</h2>
+<p>Download Butler không vận hành hay liên hệ với bất kỳ máy chủ backend nào của nhà phát triển. Truy cập mạng chỉ có thể xảy ra qua hai đường dẫn tách biệt rõ ràng, do nền tảng trung gian hoặc do người dùng chủ động kích hoạt:</p>
+<ol>
+<li><strong>Mua hàng, kiểm tra quyền lợi &amp; khôi phục qua Microsoft Store (<code>StoreContext</code>):</strong> Việc mua Download Butler Pro (Tiện ích bổ sung vĩnh viễn trọn đời), kiểm tra quyền lợi Store đang hoạt động hoặc khôi phục các giao dịch mua Microsoft Store trước đây hoàn toàn do Microsoft Store xử lý thông qua <code>StoreContext</code> của Windows. Chi tiết thanh toán và hồ sơ cấp phép tài khoản Microsoft tuân theo Tuyên bố về quyền riêng tư của Microsoft; Download Butler chỉ nhận giá sản phẩm Store và trạng thái quyền lợi tiện ích bổ sung từ Windows.</li>
+<li><strong>Mở URL Chính sách bảo mật:</strong> Nếu bạn nhấp vào liên kết Chính sách bảo mật trong ứng dụng, Windows sẽ mở URL Chính sách bảo mật HTTPS đã cấu hình (<code>https://9sung.github.io/download-butler-privacy/</code>) trong trình duyệt web mặc định của bạn.</li>
+</ol>
+<h2>Những gì chúng tôi không thu thập</h2>
+<ul>
+<li>Không gọi API backend của nhà phát triển hoặc gửi dữ liệu đo từ xa chạy nền.</li>
+<li>Không có công cụ phân tích, ID quảng cáo hay SDK theo dõi của bên thứ ba.</li>
+<li>Không tải lên tệp, tên tệp, đường dẫn thư mục, lịch sử duyệt web hoặc danh tính cá nhân của bạn.</li>
+<li>Không truy cập chạy nền vào các thư mục mà bạn không chọn rõ ràng.</li>
+</ul>
+<h2>Quản lý &amp; Xóa dữ liệu cục bộ của bạn</h2>
+<p>Trong Download Butler, hãy mở <strong>Dữ liệu cục bộ và quyền riêng tư</strong>, chọn <strong>Xóa lịch sử cục bộ...</strong> và xác nhận <strong>Xóa lịch sử cục bộ</strong> để xóa lịch sử di chuyển đã lưu (<code>history.json</code>, <code>history-upgrade.json</code>), cài đặt đã lưu (<code>settings.json</code>) và tùy chọn ngôn ngữ hiển thị (<code>ui-preferences.json</code>). Các tệp bạn đã di chuyển vẫn giữ nguyên trong thư mục của chúng.</p>
+<p>Nếu quá trình khởi tạo trì hoãn khi mở ứng dụng bị hoãn lại, chức năng xóa sẽ vẫn không khả dụng ở cả nút giao diện và <code>DataFolder</code>, ngay cả khi lần thử lại trước đó không đọc được lịch sử, cho đến khi lần thử lại tải được lịch sử về trạng thái sẵn sàng. Việc xóa cũng tạm dừng trong khi ứng dụng vẫn cần lưu lịch sử di chuyển hoặc xác nhận rằng một lượt di chuyển đã hoàn tất đã được ghi lại. Hãy sử dụng nút thử lại hiển thị trong ứng dụng, <strong>Thử lại việc tải lịch sử</strong> hoặc <strong>Thử lại việc lưu lịch sử</strong>. Thao tác thử lại chỉ đối chiếu hoặc lưu các bản ghi lịch sử đang chờ xử lý và không bao giờ di chuyển lại tệp. Sau khi thử lại thành công và mọi trạng thái giữ để khôi phục khác đã được giải quyết, bạn phải tự chọn <strong>Xóa lịch sử cục bộ...</strong> và xác nhận <strong>Xóa lịch sử cục bộ</strong>. Ngược lại, nếu khi khởi động ứng dụng đã thử tải lịch sử trực tiếp ngay từ lần đầu và thất bại mà không trì hoãn, <strong>Xóa lịch sử cục bộ...</strong> vẫn khả dụng, tùy thuộc vào các bước kiểm tra an toàn, khôi phục và khóa bên dưới.</p>
+<ul>
+<li><strong>Dọn dẹp thông thường:</strong> Khi không có trạng thái giữ để khôi phục hoặc tác vụ lịch sử đang chờ nào hoạt động, Download Butler sẽ xóa <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code> và <code>ui-preferences.json</code>, dừng chế độ theo dõi thư mục đang chạy, xóa trạng thái lịch sử và cài đặt tương ứng trong bộ nhớ, đồng thời giữ lại các bản ghi khôi phục hiện có (<code>Transactions\</code>, <code>ZipExtractions\</code> và các tệp khôi phục/siêu dữ liệu tùy chọn) cũng như tệp khóa trống (<code>.data-scope.lock</code>).</li>
+<li><strong>Giữ để khôi phục:</strong> Khi tồn tại các bản ghi khôi phục đang hoạt động hoặc không đọc được (chẳng hạn như lượt di chuyển hoặc giải nén ZIP bị gián đoạn, hoặc tệp khôi phục không thể xác minh an toàn), Download Butler sẽ giữ lại <code>history.json</code>, <code>history-upgrade.json</code> và các bản ghi khôi phục, trong khi vẫn cho phép xóa các tệp <code>settings.json</code> và <code>ui-preferences.json</code> an toàn.</li>
+<li><strong>Dừng do an toàn hoặc khóa:</strong> Nếu không thể xác minh thư mục dữ liệu cục bộ là an toàn hoặc một phiên bản Download Butler khác đang giữ khóa dữ liệu, quá trình dọn dẹp sẽ dừng lại trước khi xóa bất kỳ tệp nào.</li>
+<li><strong>Lỗi một phần:</strong> Nếu việc xóa một tệp riêng lẻ thất bại (ví dụ: do tệp đang bị khóa hoặc không an toàn để xóa), Download Butler sẽ báo cáo trạng thái dọn dẹp một phần hoặc thất bại và chỉ cập nhật trạng thái trong bộ nhớ đối với các tệp thực sự đã được xóa trên đĩa.</li>
+</ul>
+<h2>Liên hệ</h2>
+<p>Nếu có câu hỏi về quyền riêng tư hoặc cần hỗ trợ về Download Butler, vui lòng liên hệ nhà phát triển qua: <strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>

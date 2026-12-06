@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Butler 隐私政策</title>
+<meta name="description" content="Download Butler Windows 应用的隐私政策。">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>隐私政策</h1>
+<p>生效日期：<time datetime="2026-12-06">2026年12月6日</time></p>
+<nav class="lang-nav" aria-label="语言">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>概述</h2>
+<p>Download Butler 是一款面向用户所选文件夹的本地优先 Windows 桌面文件整理工具。核心的文件扫描、预览、重复文件校验、移动、受限 ZIP 解压（此版本已启用）、已验证撤销以及崩溃恢复均在本地创建所需恢复数据，并 100% 在您的设备上本地运行。应用绝不会调用任何由开发者运营的后端 API、分析服务、崩溃遥测服务或广告网络。</p>
+<h2>存储在您设备上的本地数据</h2>
+<p>使用 Download Butler 时，应用会将运行文件本地存储在 <code>%LOCALAPPDATA%\DownloadButler</code>（或应用打包后的本地应用数据文件夹）中：</p>
+<ul>
+<li><code>settings.json</code> — 您选择的源文件夹与目标文件夹路径、等待天数偏好、监视模式偏好以及文件整理规则。</li>
+<li><code>ui-preferences.json</code> — 从 13 种受支持区域设置（<code>de-DE</code>、<code>en-US</code>、<code>es-ES</code>、<code>fr-FR</code>、<code>id-ID</code>、<code>it-IT</code>、<code>ja-JP</code>、<code>ko-KR</code>、<code>pt-BR</code>、<code>th-TH</code>、<code>vi-VN</code>、<code>zh-Hans</code>、<code>zh-Hant</code>）中选择的显示语言。</li>
+<li><code>history.json</code> 和 <code>history-upgrade.json</code> — 移动历史记录（源路径、目标路径、文件大小、时间戳、批次 ID、SHA-256 校验摘要、可用时的文件标识以及事务 ID），用于校验并支持撤销操作。</li>
+<li><code>Transactions\*.json</code> 和 <code>ZipExtractions\*.json</code> — 在文件移动和 ZIP 解压期间创建的本地恢复记录（文件路径、大小、时间戳、文件标识和 SHA-256 摘要），以便在操作中断时进行恢复审查与撤销校验。</li>
+<li><code>checkpoint.json</code>、<code>history-activity.v2.*.json</code>、<code>authority-manifest.json</code>、<code>pending.json</code> 和 <code>restore-journal.json</code> — 存在时用于崩溃恢复和元数据权威管理的可选文件。</li>
+<li><code>.data-scope.lock</code> — 一个空的本地协同锁文件，用于防止多个 Download Butler 实例覆盖同一数据文件夹中的设置或历史记录。</li>
+</ul>
+<p><strong>任何文件内容、文件名、文件夹路径、用户名或设备标识符绝不会上传给开发者。</strong></p>
+<h2>本地文件整理之外的在线路径</h2>
+<p>Download Butler 不运营也不联系任何开发者后端服务器。网络访问仅可能在以下两条由平台介导或用户主动触发的明确路径中发生：</p>
+<ol>
+<li><strong>Microsoft Store 购买、权益检查与恢复（<code>StoreContext</code>）:</strong> 购买 Download Butler Pro（终身持久附加组件）、检查有效 Store 权益或恢复先前的 Microsoft Store 购买均完全由 Microsoft Store 通过 Windows <code>StoreContext</code> 处理。付款详情与 Microsoft 账户许可记录受《Microsoft 隐私声明》约束；Download Butler 仅从 Windows 接收 Store 产品定价和附加组件权益状态。</li>
+<li><strong>打开隐私政策 URL:</strong> 如果您在应用内点击隐私政策链接，Windows 会在您的默认网页浏览器中打开已配置的 HTTPS 隐私政策 URL（<code>https://9sung.github.io/download-butler-privacy/</code>）。</li>
+</ol>
+<h2>我们不收集的信息</h2>
+<ul>
+<li>不进行开发者后端 API 调用或后台遥测。</li>
+<li>不包含分析服务、广告 ID 或第三方跟踪 SDK。</li>
+<li>不上传您的文件、文件名、文件夹路径、浏览历史或个人身份信息。</li>
+<li>不在后台访问您未明确选择的文件夹。</li>
+</ul>
+<h2>管理与清除您的本地数据</h2>
+<p>在 Download Butler 中，打开“<strong>本地数据和隐私</strong>”，选择“<strong>清除本地历史记录…</strong>”，并确认“<strong>清除本地历史记录</strong>”，即可移除已保存的移动历史记录（<code>history.json</code>、<code>history-upgrade.json</code>）、已保存的设置（<code>settings.json</code>）以及显示语言偏好（<code>ui-preferences.json</code>）。您已移动的文件仍会保留在原文件夹中。</p>
+<p>如果启动时的延迟初始化被推迟，即使此前的重试未能读取历史记录，在重试将历史记录加载至就绪状态之前，界面按钮和 <code>DataFolder</code> 两侧的清除功能仍将保持不可用。当应用仍需保存移动历史记录或确认已完成移动已被记录时，清除操作也会暂停。请使用应用中显示的重试按钮，即“<strong>重试加载历史记录</strong>”或“<strong>重试保存历史记录</strong>”。重试仅会核对或保存待处理的历史记录，绝不会再次移动文件。重试成功且任何其他恢复保留均已解除后，您必须手动选择“<strong>清除本地历史记录…</strong>”并确认“<strong>清除本地历史记录</strong>”。相反，如果启动时未推迟而是在首次尝试时直接加载历史记录并失败，则“<strong>清除本地历史记录…</strong>”仍可使用，但仍受以下安全、恢复与锁定检查限制。</p>
+<ul>
+<li><strong>常规清理:</strong> 当没有活动的恢复保留或待处理历史任务时，Download Butler 会删除 <code>history.json</code>、<code>history-upgrade.json</code>、<code>settings.json</code> 和 <code>ui-preferences.json</code>，停止活动中的文件夹监视，清除内存中对应的历史和设置状态，并保留现有恢复记录（<code>Transactions\</code>、<code>ZipExtractions\</code> 以及可选恢复/元数据文件）和空锁文件（<code>.data-scope.lock</code>）。</li>
+<li><strong>恢复保留:</strong> 当存在活动或无法读取的恢复记录（例如中断的移动或 ZIP 解压，或无法安全校验的恢复文件）时，Download Butler 会保留 <code>history.json</code>、<code>history-upgrade.json</code> 及恢复记录，同时仍允许清除安全的 <code>settings.json</code> 和 <code>ui-preferences.json</code> 文件。</li>
+<li><strong>安全或锁定停止:</strong> 如果无法确认本地数据文件夹的安全性，或另一个 Download Butler 实例持有数据锁，清理会在删除任何文件之前停止。</li>
+<li><strong>部分失败:</strong> 如果删除单个文件失败（例如文件被锁定或不安全而无法删除），Download Butler 会报告部分成功或失败的清理状态，并仅针对磁盘上实际移除的文件更新内存状态。</li>
+</ul>
+<h2>联系方式</h2>
+<p>如对 Download Butler 的隐私问题有疑问或需要支持，请联系开发者：<strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>

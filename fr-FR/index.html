@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité de Download Butler</title>
+<meta name="description" content="Politique de confidentialité de l&#x27;application Windows Download Butler.">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>Politique de confidentialité</h1>
+<p>Date d&#x27;entrée en vigueur : <time datetime="2026-12-06">6 décembre 2026</time></p>
+<nav class="lang-nav" aria-label="Langue">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="./" lang="fr" hreflang="fr" aria-current="page">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>Vue d&#x27;ensemble</h2>
+<p>Download Butler est un outil d&#x27;organisation de fichiers pour bureau Windows fonctionnant en local d&#x27;abord (local-first) sur les dossiers sélectionnés par l&#x27;utilisateur. L&#x27;analyse des fichiers, l&#x27;aperçu, la vérification des doublons, le déplacement, l&#x27;extraction ZIP bornée (activée dans cette version), l&#x27;annulation vérifiée et la reprise après incident créent localement les données de récupération nécessaires et s&#x27;exécutent à 100 % en local sur votre appareil. L&#x27;application n&#x27;appelle jamais aucune API backend exploitée par le développeur, aucun service d&#x27;analyse, aucune télémétrie d&#x27;incident ni aucun réseau publicitaire.</p>
+<h2>Données locales stockées sur votre appareil</h2>
+<p>Lorsque vous utilisez Download Butler, l&#x27;application stocke ses fichiers de fonctionnement localement sous <code>%LOCALAPPDATA%\DownloadButler</code> (ou dans le dossier de données locales empaqueté de l&#x27;application) :</p>
+<ul>
+<li><code>settings.json</code> — vos chemins de dossiers source et destination sélectionnés, votre préférence de jours d&#x27;attente, votre préférence de mode surveillance et vos règles d&#x27;organisation de fichiers.</li>
+<li><code>ui-preferences.json</code> — la langue d&#x27;affichage choisie parmi les 13 paramètres régionaux pris en charge (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>).</li>
+<li><code>history.json</code> et <code>history-upgrade.json</code> — les journaux d&#x27;historique de déplacement (chemin source, chemin de destination, taille du fichier, horodatage, ID de lot, empreinte de vérification SHA-256, identité du fichier lorsqu&#x27;elle est disponible et ID de transaction) utilisés pour vérifier et prendre en charge l&#x27;annulation.</li>
+<li><code>Transactions\*.json</code> et <code>ZipExtractions\*.json</code> — les journaux locaux de récupération (chemins de fichiers, tailles, horodatages, identités de fichiers et empreintes SHA-256) créés lors des déplacements de fichiers et des extractions ZIP afin que les opérations interrompues puissent être examinées pour la récupération et la vérification d&#x27;annulation.</li>
+<li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code> et <code>restore-journal.json</code> — fichiers facultatifs de reprise après incident et d&#x27;autorité des métadonnées lorsqu&#x27;ils sont présents.</li>
+<li><code>.data-scope.lock</code> — un fichier de verrouillage coopératif local vide utilisé pour empêcher plusieurs instances de Download Butler d&#x27;écraser les paramètres ou l&#x27;historique dans le même dossier de données.</li>
+</ul>
+<p><strong>Aucun contenu de fichier, nom de fichier, chemin de dossier, nom d&#x27;utilisateur ou identifiant machine n&#x27;est jamais envoyé au développeur.</strong></p>
+<h2>Accès en ligne en dehors de l&#x27;organisation locale des fichiers</h2>
+<p>Download Butler n&#x27;exploite ni ne contacte aucun serveur backend du développeur. L&#x27;accès réseau ne peut avoir lieu que par deux voies clairement séparées, assurées par la plateforme ou déclenchées par l&#x27;utilisateur :</p>
+<ol>
+<li><strong>Achat, vérification des droits et restauration via Microsoft Store (<code>StoreContext</code>):</strong> L&#x27;achat de Download Butler Pro (extension durable à vie), la vérification des droits Store actifs ou la restauration d&#x27;achats Microsoft Store antérieurs sont gérés uniquement par le Microsoft Store via <code>StoreContext</code> de Windows. Les informations de paiement et les licences du compte Microsoft sont régies par la Déclaration de confidentialité Microsoft ; Download Butler reçoit uniquement de Windows les tarifs du produit Store et l&#x27;état des droits de l&#x27;extension.</li>
+<li><strong>Ouverture de l&#x27;URL de la politique de confidentialité:</strong> Si vous cliquez sur le lien de la politique de confidentialité dans l&#x27;application, Windows ouvre l&#x27;URL HTTPS configurée (<code>https://9sung.github.io/download-butler-privacy/</code>) dans votre navigateur web par défaut.</li>
+</ol>
+<h2>Ce que nous ne collectons pas</h2>
+<ul>
+<li>Aucun appel à une API backend du développeur ni aucune télémétrie en arrière-plan.</li>
+<li>Aucune analyse d&#x27;usage, aucun identifiant publicitaire ni aucun SDK de suivi tiers.</li>
+<li>Aucun envoi de vos fichiers, noms de fichiers, chemins de dossiers, historique de navigation ou identité personnelle.</li>
+<li>Aucun accès en arrière-plan aux dossiers que vous n&#x27;avez pas explicitement sélectionnés.</li>
+</ul>
+<h2>Gestion et suppression de vos données locales</h2>
+<p>Dans Download Butler, ouvrez <strong>Données locales et vie privée</strong>, choisissez <strong>Effacer l&#x27;historique local…</strong> puis confirmez <strong>Effacer l&#x27;historique local</strong> pour supprimer l&#x27;historique de déplacement enregistré (<code>history.json</code>, <code>history-upgrade.json</code>), les paramètres enregistrés (<code>settings.json</code>) et votre préférence de langue (<code>ui-preferences.json</code>). Les fichiers que vous avez déjà déplacés restent dans leurs dossiers.</p>
+<p>Si l&#x27;initialisation différée au démarrage est reportée, l&#x27;effacement reste indisponible à la fois via le bouton de l&#x27;interface et via <code>DataFolder</code>, même si une tentative précédente n&#x27;a pas réussi à lire l&#x27;historique, jusqu&#x27;à ce qu&#x27;une nouvelle tentative charge l&#x27;historique à l&#x27;état prêt. L&#x27;effacement est également mis en pause tant que l&#x27;application doit encore enregistrer l&#x27;historique de déplacement ou confirmer qu&#x27;un déplacement terminé a bien été consigné. Utilisez le bouton affiché dans l&#x27;application, soit <strong>Réessayer de charger l&#x27;historique</strong>, soit <strong>Réessayer d&#x27;enregistrer l&#x27;historique</strong>. Cette nouvelle tentative rapproche ou enregistre uniquement les entrées d&#x27;historique en attente et ne déplace jamais les fichiers à nouveau. Une fois la tentative réussie et toute autre retenue de récupération levée, vous devez choisir manuellement <strong>Effacer l&#x27;historique local…</strong> et confirmer <strong>Effacer l&#x27;historique local</strong>. En revanche, si le démarrage a tenté de charger l&#x27;historique directement dès le premier essai et a échoué sans report, <strong>Effacer l&#x27;historique local…</strong> reste disponible sous réserve des vérifications de sécurité, de récupération et de verrouillage ci-dessous.</p>
+<ul>
+<li><strong>Nettoyage normal:</strong> Lorsqu&#x27;aucune retenue de récupération ni aucune tâche d&#x27;historique en attente n&#x27;est active, Download Butler supprime <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code> et <code>ui-preferences.json</code>, arrête la surveillance active des dossiers, vide l&#x27;état correspondant en mémoire et conserve les journaux de récupération existants (<code>Transactions\</code>, <code>ZipExtractions\</code> et fichiers facultatifs de récupération/métadonnées) ainsi que le fichier de verrouillage vide (<code>.data-scope.lock</code>).</li>
+<li><strong>Retenue de récupération:</strong> Lorsqu&#x27;il existe des journaux de récupération actifs ou illisibles (comme un déplacement ou une extraction ZIP interrompu, ou des fichiers de récupération impossibles à vérifier de manière sûre), Download Butler conserve <code>history.json</code>, <code>history-upgrade.json</code> et les journaux de récupération, tout en autorisant la suppression des fichiers sûrs <code>settings.json</code> et <code>ui-preferences.json</code>.</li>
+<li><strong>Arrêt de sécurité ou de verrouillage:</strong> Si la sécurité du dossier de données local ne peut pas être vérifiée ou si une autre instance de Download Butler détient le verrou de données, le nettoyage s&#x27;arrête avant de supprimer tout fichier.</li>
+<li><strong>Échec partiel:</strong> Si la suppression d&#x27;un fichier individuel échoue (par exemple parce qu&#x27;il est verrouillé ou qu&#x27;il n&#x27;est pas sûr de le supprimer), Download Butler signale un état de nettoyage partiel ou échoué et ne met à jour l&#x27;état en mémoire que pour les fichiers réellement supprimés sur le disque.</li>
+</ul>
+<h2>Contact</h2>
+<p>Pour toute question relative à la confidentialité ou pour obtenir de l&#x27;aide concernant Download Butler, contactez le développeur à l&#x27;adresse : <strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>

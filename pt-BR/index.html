@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade do Download Butler</title>
+<meta name="description" content="Política de Privacidade do aplicativo Download Butler para Windows.">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>Política de Privacidade</h1>
+<p>Data de vigência: <time datetime="2026-12-06">6 de dezembro de 2026</time></p>
+<nav class="lang-nav" aria-label="Idioma">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="../id-ID/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>Visão geral</h2>
+<p>O Download Butler é um organizador de arquivos para desktop Windows com abordagem local-first para pastas selecionadas pelo usuário. A verificação de arquivos, a pré-visualização, a checagem de duplicidades, a movimentação, a extração limitada de arquivos ZIP (ativada nesta versão), a ação Desfazer verificada e a recuperação contra falhas criam localmente quaisquer dados de recuperação necessários e funcionam 100% localmente no seu dispositivo. Eles nunca chamam nenhuma API de backend operada pelo desenvolvedor, serviço de análise, serviço de telemetria de falhas ou rede de anúncios.</p>
+<h2>Dados locais armazenados no seu dispositivo</h2>
+<p>Quando você usa o Download Butler, o aplicativo armazena arquivos operacionais localmente em <code>%LOCALAPPDATA%\DownloadButler</code> (ou na pasta local de dados empacotada do aplicativo):</p>
+<ul>
+<li><code>settings.json</code> — os caminhos das pastas de origem e destino selecionados, a preferência de dias de espera, a preferência do modo de monitoramento e as regras de organização de arquivos.</li>
+<li><code>ui-preferences.json</code> — o idioma de exibição selecionado entre os 13 idiomas compatíveis (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>).</li>
+<li><code>history.json</code> e <code>history-upgrade.json</code> — registros de histórico de movimentação (caminho de origem, caminho de destino, tamanho do arquivo, carimbo de data/hora, ID do lote, resumo de verificação SHA-256, identidade do arquivo quando disponível e ID da transação) usados para verificar e dar suporte à ação Desfazer.</li>
+<li><code>Transactions\*.json</code> e <code>ZipExtractions\*.json</code> — registros locais de recuperação (caminhos de arquivos, tamanhos, carimbos de data/hora, identidades de arquivos e resumos SHA-256) criados durante movimentações de arquivos e extrações ZIP para que operações interrompidas possam ser revisadas para recuperação e verificação de Desfazer.</li>
+<li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code> e <code>restore-journal.json</code> — arquivos opcionais de recuperação contra falhas e autoridade de metadados quando presentes.</li>
+<li><code>.data-scope.lock</code> — um arquivo de bloqueio cooperativo local vazio usado para impedir que várias instâncias do Download Butler sobrescrevam configurações ou histórico na mesma pasta de dados.</li>
+</ul>
+<p><strong>Nenhum conteúdo de arquivo, nome de arquivo, caminho de pasta, nome de usuário ou identificador de máquina é enviado ao desenvolvedor.</strong></p>
+<h2>Caminhos on-line fora da organização local de arquivos</h2>
+<p>O Download Butler não opera nem entra em contato com nenhum servidor backend do desenvolvedor. O acesso à rede pode ocorrer apenas em dois caminhos claramente separados, mediados pela plataforma ou iniciados pelo usuário:</p>
+<ol>
+<li><strong>Compra, verificação de direito e restauração na Microsoft Store (<code>StoreContext</code>):</strong> A compra do Download Butler Pro (complemento durável vitalício), a verificação de direitos ativos da Store ou a restauração de compras anteriores da Microsoft Store são tratadas exclusivamente pela Microsoft Store por meio do <code>StoreContext</code> do Windows. Os detalhes de pagamento e os registros de licença da conta Microsoft são regidos pela Política de Privacidade da Microsoft; o Download Butler recebe do Windows apenas o preço do produto na Store e o status do direito do complemento.</li>
+<li><strong>Abertura da URL da Política de Privacidade:</strong> Se você clicar no link da Política de Privacidade dentro do aplicativo, o Windows abrirá a URL HTTPS configurada (<code>https://9sung.github.io/download-butler-privacy/</code>) no seu navegador padrão.</li>
+</ol>
+<h2>O que não coletamos</h2>
+<ul>
+<li>Nenhuma chamada a API de backend do desenvolvedor nem telemetria em segundo plano.</li>
+<li>Sem análises, IDs de publicidade ou SDKs de rastreamento de terceiros.</li>
+<li>Nenhum envio dos seus arquivos, nomes de arquivos, caminhos de pastas, histórico de navegação ou identidade pessoal.</li>
+<li>Nenhum acesso em segundo plano a pastas que você não selecionou explicitamente.</li>
+</ul>
+<h2>Gerenciamento e limpeza dos seus dados locais</h2>
+<p>No Download Butler, abra <strong>Dados locais e privacidade</strong>, escolha <strong>Limpar histórico local…</strong> e confirme <strong>Limpar histórico local</strong> para remover o histórico de movimentação salvo (<code>history.json</code>, <code>history-upgrade.json</code>), as configurações salvas (<code>settings.json</code>) e sua preferência de idioma (<code>ui-preferences.json</code>). Os arquivos que você já moveu permanecem nas respectivas pastas.</p>
+<p>Se a inicialização adiada na abertura for postergada, a limpeza permanecerá indisponível tanto no botão da interface quanto em <code>DataFolder</code>, mesmo que uma tentativa anterior não consiga ler o histórico, até que uma nova tentativa carregue o histórico para o estado pronto. A limpeza também fica pausada enquanto o aplicativo ainda precisar salvar o histórico de movimentação ou confirmar que uma movimentação concluída foi registrada. Use o botão exibido no aplicativo, seja <strong>Tentar carregar o histórico novamente</strong> ou <strong>Tentar salvar o histórico novamente</strong>. A nova tentativa apenas reconcilia ou salva registros pendentes do histórico e nunca move arquivos novamente. Depois que a nova tentativa for bem-sucedida e qualquer outra retenção de recuperação for resolvida, você deverá escolher manualmente <strong>Limpar histórico local…</strong> e confirmar <strong>Limpar histórico local</strong>. Por outro lado, se na inicialização o aplicativo tentou carregar o histórico diretamente na primeira tentativa e falhou sem adiar, <strong>Limpar histórico local…</strong> continuará disponível, sujeito às verificações de segurança, recuperação e bloqueio abaixo.</p>
+<ul>
+<li><strong>Limpeza normal:</strong> Quando não há retenção de recuperação nem trabalho de histórico pendente ativo, o Download Butler exclui <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code> e <code>ui-preferences.json</code>, interrompe o monitoramento de pastas ativo, limpa o estado correspondente de histórico e configurações na memória e mantém os registros de recuperação existentes (<code>Transactions\</code>, <code>ZipExtractions\</code> e arquivos opcionais de recuperação/metadados), além do arquivo de bloqueio vazio (<code>.data-scope.lock</code>).</li>
+<li><strong>Retenção de recuperação:</strong> Quando existem registros de recuperação ativos ou ilegíveis (como uma movimentação ou extração ZIP interrompida, ou arquivos de recuperação que não podem ser verificados com segurança), o Download Butler preserva <code>history.json</code>, <code>history-upgrade.json</code> e os registros de recuperação, permitindo ainda a limpeza dos arquivos seguros <code>settings.json</code> e <code>ui-preferences.json</code>.</li>
+<li><strong>Parada por segurança ou bloqueio:</strong> Se a pasta de dados local não puder ser verificada como segura ou outra instância do Download Butler mantiver o bloqueio de dados, a limpeza é interrompida antes da exclusão de qualquer arquivo.</li>
+<li><strong>Falha parcial:</strong> Se a remoção de um arquivo individual falhar (por exemplo, porque está bloqueado ou não é seguro excluí-lo), o Download Butler relata um status de limpeza parcial ou com falha e atualiza o estado em memória apenas para os arquivos efetivamente removidos do disco.</li>
+</ul>
+<h2>Contato</h2>
+<p>Em caso de dúvidas sobre privacidade ou suporte para o Download Butler, entre em contato com o desenvolvedor pelo e-mail: <strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>

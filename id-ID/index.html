@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi Download Butler</title>
+<meta name="description" content="Kebijakan Privasi untuk aplikasi Windows Download Butler.">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #1c2432; background: #f8f9fc; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 48rem; margin: auto; padding: clamp(1.25rem,6vw,4rem) clamp(1.125rem,4vw,2.5rem); }
+header { border-bottom: 1px solid #d4dce9; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.product { color: #24519a; font-weight: 650; margin: 0 0 .3rem; }
+h1 { font-size: clamp(2.1rem,6vw,3.25rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 .6rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: .55rem 0 .9rem; }
+time { color: #4a5568; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.lang-nav a { display: inline-block; font-size: .875rem; line-height: 1.3; padding: .25rem .55rem; border: 1px solid #cfd8e6; border-radius: .35rem; background: #ffffff; color: #20509b; text-decoration: none; }
+.lang-nav a:hover { border-color: #20509b; background: #eef3fb; }
+.lang-nav a[aria-current="page"] { background: #20509b; border-color: #20509b; color: #ffffff; font-weight: 600; }
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .5rem; }
+code { font-size: .9em; background: #e9edf5; border-radius: .2rem; padding: .075em .22em; overflow-wrap: anywhere; }
+a { color: #20509b; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="product">Download Butler</p>
+<h1>Kebijakan Privasi</h1>
+<p>Tanggal berlaku: <time datetime="2026-12-06">6 Desember 2026</time></p>
+<nav class="lang-nav" aria-label="Bahasa">
+<a href="../" lang="en" hreflang="en">English</a>
+<a href="../th-TH/" lang="th" hreflang="th">ไทย</a>
+<a href="../de-DE/" lang="de" hreflang="de">Deutsch</a>
+<a href="../ja-JP/" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="../ko-KR/" lang="ko" hreflang="ko">한국어</a>
+<a href="../es-ES/" lang="es" hreflang="es">Español</a>
+<a href="../fr-FR/" lang="fr" hreflang="fr">Français</a>
+<a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="../it-IT/" lang="it" hreflang="it">Italiano</a>
+<a href="./" lang="id" hreflang="id" aria-current="page">Bahasa Indonesia</a>
+<a href="../vi-VN/" lang="vi" hreflang="vi">Tiếng Việt</a>
+</nav>
+</header>
+<h2>Ringkasan</h2>
+<p>Download Butler adalah pengelola file desktop Windows yang mengutamakan pemrosesan lokal (local-first) untuk folder yang dipilih pengguna. Pemindaian file inti, pratinjau, verifikasi duplikat, pemindahan, ekstraksi ZIP terbatas (diaktifkan dalam rilis ini), pembatalan (Undo) terverifikasi, dan pemulihan crash membuat data pemulihan yang diperlukan secara lokal dan berjalan 100% secara lokal di perangkat Anda. Aplikasi tidak pernah menghubungi API backend yang dikelola pengembang, layanan analitik, layanan telemetri crash, atau jaringan periklanan mana pun.</p>
+<h2>Data Lokal yang Disimpan di Perangkat Anda</h2>
+<p>Saat Anda menggunakan Download Butler, aplikasi menyimpan file operasional secara lokal di bawah <code>%LOCALAPPDATA%\DownloadButler</code> (atau folder data aplikasi lokal paket aplikasi):</p>
+<ul>
+<li><code>settings.json</code> — jalur folder sumber/tujuan yang Anda pilih, preferensi hari tunggu, preferensi mode pantau, dan aturan pengelolaan file.</li>
+<li><code>ui-preferences.json</code> — bahasa tampilan yang dipilih dari 13 lokal yang didukung (<code>de-DE</code>, <code>en-US</code>, <code>es-ES</code>, <code>fr-FR</code>, <code>id-ID</code>, <code>it-IT</code>, <code>ja-JP</code>, <code>ko-KR</code>, <code>pt-BR</code>, <code>th-TH</code>, <code>vi-VN</code>, <code>zh-Hans</code>, <code>zh-Hant</code>).</li>
+<li><code>history.json</code> dan <code>history-upgrade.json</code> — catatan riwayat pemindahan (jalur sumber, jalur tujuan, ukuran file, stempel waktu, ID batch, digest verifikasi SHA-256, identitas file bila tersedia, dan ID transaksi) yang digunakan untuk memverifikasi dan mendukung Undo.</li>
+<li><code>Transactions\*.json</code> dan <code>ZipExtractions\*.json</code> — catatan pemulihan lokal (jalur file, ukuran, stempel waktu, identitas file, dan digest SHA-256) yang dibuat selama pemindahan file dan ekstraksi ZIP agar operasi yang terganggu dapat ditinjau untuk pemulihan dan verifikasi Undo.</li>
+<li><code>checkpoint.json</code>, <code>history-activity.v2.*.json</code>, <code>authority-manifest.json</code>, <code>pending.json</code>, dan <code>restore-journal.json</code> — file pemulihan crash dan otoritas metadata opsional bila tersedia.</li>
+<li><code>.data-scope.lock</code> — file kunci kooperatif lokal kosong yang digunakan untuk mencegah beberapa instans Download Butler menimpa pengaturan atau riwayat di folder data yang sama.</li>
+</ul>
+<p><strong>Tidak ada isi file, nama file, jalur folder, nama pengguna, atau pengidentifikasi mesin yang pernah diunggah ke pengembang.</strong></p>
+<h2>Jalur Daring di Luar Pengelolaan File Lokal</h2>
+<p>Download Butler tidak mengoperasikan atau menghubungi server backend pengembang mana pun. Akses jaringan hanya dapat terjadi pada dua jalur yang terpisah jelas, dimediasi platform atau dimulai oleh pengguna:</p>
+<ol>
+<li><strong>Pembelian, Pemeriksaan Hak, &amp; Pemulihan Microsoft Store (<code>StoreContext</code>):</strong> Pembelian Download Butler Pro (Add-on Permanen Seumur Hidup), pemeriksaan hak Store aktif, atau pemulihan pembelian Microsoft Store sebelumnya ditangani sepenuhnya oleh Microsoft Store melalui <code>StoreContext</code> Windows. Detail pembayaran dan catatan lisensi akun Microsoft diatur oleh Pernyataan Privasi Microsoft; Download Butler hanya menerima harga produk Store dan status hak add-on dari Windows.</li>
+<li><strong>Membuka URL Kebijakan Privasi:</strong> Jika Anda mengeklik tautan Kebijakan Privasi di dalam aplikasi, Windows akan membuka URL Kebijakan Privasi HTTPS yang dikonfigurasi (<code>https://9sung.github.io/download-butler-privacy/</code>) di peramban web default Anda.</li>
+</ol>
+<h2>Yang Tidak Kami Kumpulkan</h2>
+<ul>
+<li>Tidak ada panggilan API backend pengembang atau telemetri latar belakang.</li>
+<li>Tidak ada analitik, ID iklan, atau SDK pelacakan pihak ketiga.</li>
+<li>Tidak ada pengunggahan file, nama file, jalur folder, riwayat penjelajahan, atau identitas pribadi Anda.</li>
+<li>Tidak ada akses latar belakang ke folder yang tidak Anda pilih secara eksplisit.</li>
+</ul>
+<h2>Mengelola &amp; Menghapus Data Lokal Anda</h2>
+<p>Di Download Butler, buka <strong>Data lokal dan privasi</strong>, pilih <strong>Hapus riwayat lokal…</strong>, lalu konfirmasi <strong>Hapus riwayat lokal</strong> untuk menghapus riwayat pemindahan tersimpan (<code>history.json</code>, <code>history-upgrade.json</code>), pengaturan tersimpan (<code>settings.json</code>), dan preferensi bahasa tampilan (<code>ui-preferences.json</code>). File yang sudah Anda pindahkan tetap aman di foldernya.</p>
+<p>Jika inisialisasi tertunda saat mulai ditangguhkan, penghapusan tetap tidak tersedia baik melalui tombol UI maupun <code>DataFolder</code>, meskipun percobaan ulang sebelumnya gagal membaca riwayat, hingga percobaan ulang memuat riwayat ke status siap. Penghapusan juga dijeda selama aplikasi masih perlu menyimpan riwayat pemindahan atau mengonfirmasi bahwa pemindahan yang selesai telah dicatat. Gunakan tombol coba lagi yang ditampilkan di aplikasi, yaitu <strong>Coba lagi untuk mengambil riwayat</strong> atau <strong>Coba lagi untuk menyimpan riwayat</strong>. Percobaan ulang hanya merekonsiliasi atau menyimpan catatan riwayat yang tertunda dan tidak pernah memindahkan file lagi. Setelah percobaan ulang berhasil dan penahanan pemulihan lainnya selesai, Anda harus memilih secara manual <strong>Hapus riwayat lokal…</strong> dan mengonfirmasi <strong>Hapus riwayat lokal</strong>. Sebaliknya, jika saat mulai aplikasi mencoba memuat riwayat langsung pada percobaan pertama dan gagal tanpa penangguhan, <strong>Hapus riwayat lokal…</strong> tetap tersedia, tunduk pada pemeriksaan keamanan, pemulihan, dan kunci di bawah ini.</p>
+<ul>
+<li><strong>Pembersihan normal:</strong> Saat tidak ada penahanan pemulihan atau pekerjaan riwayat tertunda yang aktif, Download Butler menghapus <code>history.json</code>, <code>history-upgrade.json</code>, <code>settings.json</code>, dan <code>ui-preferences.json</code>, menghentikan pemantauan folder aktif, membersihkan status riwayat dan pengaturan yang sesuai di memori, serta tetap menyimpan catatan pemulihan yang ada (<code>Transactions\</code>, <code>ZipExtractions\</code>, dan file pemulihan/metadata opsional) beserta file kunci kosong (<code>.data-scope.lock</code>).</li>
+<li><strong>Penahanan pemulihan:</strong> Bila terdapat catatan pemulihan yang aktif atau tidak dapat dibaca (seperti pemindahan atau ekstraksi ZIP yang terganggu, atau file pemulihan yang tidak dapat diverifikasi dengan aman), Download Butler mempertahankan <code>history.json</code>, <code>history-upgrade.json</code>, dan catatan pemulihan, sementara tetap mengizinkan file <code>settings.json</code> dan <code>ui-preferences.json</code> yang aman untuk dihapus.</li>
+<li><strong>Penghentian keamanan atau kunci:</strong> Jika folder data lokal tidak dapat diverifikasi keamanannya atau instans Download Butler lain memegang kunci data, pembersihan berhenti sebelum menghapus file apa pun.</li>
+<li><strong>Kegagalan sebagian:</strong> Jika penghapusan satu file gagal (misalnya karena terkunci atau tidak aman untuk dihapus), Download Butler melaporkan status pembersihan sebagian atau gagal dan hanya memperbarui status di memori untuk file yang benar-benar terhapus di disk.</li>
+</ul>
+<h2>Kontak</h2>
+<p>Untuk pertanyaan privasi atau dukungan terkait Download Butler, hubungi pengembang di: <strong><a href="mailto:Pattanakris.b@gmail.com">Pattanakris.b@gmail.com</a></strong></p>
+</main>
+</body>
+</html>
